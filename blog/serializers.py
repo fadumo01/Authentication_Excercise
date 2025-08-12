@@ -3,6 +3,8 @@ from rest_framework import routers, serializers, viewsets
 
 # Import the models to serialize
 from .models import Post, Comment, Category
+from rest_framework import serializers
+from .models import Profile
 
 class PostSerializer(serializers.ModelSerializer):
     class Meta:
@@ -20,4 +22,10 @@ class CommentSerializer(serializers.ModelSerializer):
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
+        fields = '__all__'
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Profile
         fields = '__all__'
